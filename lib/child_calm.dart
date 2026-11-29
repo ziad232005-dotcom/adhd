@@ -166,6 +166,10 @@ class _CalmScreenState extends State<CalmScreen>
 
 const double _mascotSize = 190;
 
+/// Tallest the mouth gets, as a share of the octopus width. 0.07 is about
+/// 13 logical pixels at the current size; raise it for a wider-open mouth.
+const double _maxMouthOpening = 0.07;
+
 /// Draws the octopus mouth. [open] is 0 (a closed smile) to 1 (fully open).
 class BreathMouthPainter extends CustomPainter {
   const BreathMouthPainter(this.open);
@@ -178,7 +182,7 @@ class BreathMouthPainter extends CustomPainter {
     final cx = size.width * 0.545;
     final cy = size.height * 0.515;
     final w = size.width * (0.105 + 0.012 * open);
-    final h = size.width * 0.06 * open;
+    final h = size.width * _maxMouthOpening * open;
     final left = Offset(cx - w / 2, cy - 2);
     final right = Offset(cx + w / 2, cy - 2);
     const dark = Color(0xFF3A1B5C);
