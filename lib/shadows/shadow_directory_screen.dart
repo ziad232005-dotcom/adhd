@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../core/api_client.dart';
 import '../parent/parent_ui.dart';
 import 'shadow_api.dart';
 import 'shadow_application.dart';
 import 'shadow_models.dart';
+import 'shadow_profile_screen.dart';
 
-/// The parent's list of approved Shadow Teachers, with their details and
-/// ways to contact them. The parent contacts them directly, outside the app.
+/// The parent's list of approved Shadow Teachers. The parent opens a profile
+/// and chooses one for the selected child.
 class ShadowDirectoryScreen extends StatefulWidget {
   const ShadowDirectoryScreen({super.key});
 
@@ -61,8 +61,8 @@ class _ShadowDirectoryScreenState extends State<ShadowDirectoryScreen> {
               children: [
                 const Text(
                   'Teachers whose certificate the MAZID admin checked. '
-                  'Contact them directly and agree on the details '
-                  'yourself.',
+                  'Open a profile and choose the one you want for your '
+                  'child.',
                   style: TextStyle(color: ParentUi.muted, height: 1.45),
                 ),
                 const SizedBox(height: 12),
@@ -197,13 +197,19 @@ class _ListingCard extends StatelessWidget {
           if (s.childExperience.isNotEmpty)
             _line('With children', s.childExperience),
           if (s.adhdExperience.isNotEmpty) _line('ADHD', s.adhdExperience),
-          if (s.hasContact) ...[
-            const SizedBox(height: 10),
-            const Divider(height: 1),
-            const SizedBox(height: 6),
-            if (s.phone != null) _contact(context, 'Phone', s.phone!),
-            if (s.email != null) _contact(context, 'Email', s.email!),
-          ],
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerRight,
+            child: FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: ParentUi.purple),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => ShadowProfileScreen(listing: s),
+                ),
+              ),
+              child: const Text('View profile'),
+            ),
+          ),
         ],
       ),
     );
@@ -224,35 +230,4 @@ class _ListingCard extends StatelessWidget {
           style: const TextStyle(color: ParentUi.dark, height: 1.35),
         ),
       );
-
-  Widget _contact(BuildContext context, String label, String value) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 76,
-          child: Text(label, style: const TextStyle(color: ParentUi.muted)),
-        ),
-        Expanded(
-          child: SelectableText(
-            value,
-            style: const TextStyle(
-              color: ParentUi.dark,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        IconButton(
-          tooltip: 'Copy',
-          onPressed: () async {
-            await Clipboard.setData(ClipboardData(text: value));
-            if (!context.mounted) return;
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('$label copied.')),
-            );
-          },
-          icon: const Icon(Icons.copy_rounded, size: 18),
-        ),
-      ],
-    );
-  }
 }

@@ -14,6 +14,7 @@ import 'core/mazid_theme.dart';
 import 'core/widgets/mazid_widgets.dart';
 import 'parent/parent_store.dart';
 import 'shadows/shadow_draft_store.dart';
+import 'shadows/shadow_choice_store.dart';
 import 'sync/task_sync.dart';
 import 'shadows/verification_form_screen.dart';
 
@@ -25,6 +26,7 @@ Future<void> main() async {
   await ParentStore.instance.load();
   await ChildDevice.instance.load();
   await ShadowDraftStore.instance.load();
+  await ShadowChoiceStore.instance.load();
   await ChildAppState.instance.loadData(
     childId: ChildDevice.instance.childId ??
         ParentStore.instance.selectedChild?.id,
