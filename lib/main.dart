@@ -15,6 +15,8 @@ import 'core/widgets/mazid_widgets.dart';
 import 'parent/parent_store.dart';
 import 'shadows/shadow_draft_store.dart';
 import 'shadows/shadow_choice_store.dart';
+import 'shadows/shadow_home_screen.dart';
+import 'shadows/shadow_notes_store.dart';
 import 'sync/task_sync.dart';
 import 'shadows/verification_form_screen.dart';
 
@@ -27,6 +29,7 @@ Future<void> main() async {
   await ChildDevice.instance.load();
   await ShadowDraftStore.instance.load();
   await ShadowChoiceStore.instance.load();
+  await ShadowNotesStore.instance.load();
   await ChildAppState.instance.loadData(
     childId: ChildDevice.instance.childId ??
         ParentStore.instance.selectedChild?.id,
@@ -165,6 +168,13 @@ class WelcomeScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => const VerificationFormScreen()),
               ),
               child: const Text('I am a Shadow Teacher - join the list'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ShadowHomeScreen()),
+              ),
+              child: const Text('Shadow Teacher - my children'),
             ),
           ],
           const SizedBox(height: 48),
